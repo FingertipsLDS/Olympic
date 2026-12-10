@@ -26,7 +26,9 @@ export function weightChartSVG(weights, goal, rangeDays) {
 
   const W = 340, H = 176, padL = 38, padR = 12, padT = 18, padB = 28;
   const vals = pts.map((p) => Number(p.weight));
-  let min = Math.min(...vals), max = Math.max(...vals);
+  const g = Number(goal);
+  const range = g > 0 ? vals.concat(g) : vals;
+  let min = Math.min(...range), max = Math.max(...range);
   const span = (max - min) || 1;
   min -= span * 0.22;
   max += span * 0.22;
